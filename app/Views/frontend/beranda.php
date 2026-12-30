@@ -66,7 +66,7 @@
       </div>
     </section><!-- /About Section -->
 
-    <!-- Menu Section (nanti datanya dari MySQL, sekarang dari array di Controller Home) -->
+    <!-- Menu Section: data dari tabel kategori_menu & menu (lihat Controller Home) -->
     <section id="menu" class="menu section">
       <div class="container section-title gsap-reveal">
         <h2>Menu Kami</h2>
@@ -74,14 +74,18 @@
       </div>
 
       <div class="container">
+        <?php if (! $menu) : ?>
+          <p class="text-center">Menu belum tersedia.</p>
+        <?php endif ?>
+
         <!-- Tab kategori (pill) -->
         <ul class="nav nav-tabs d-flex justify-content-center mb-4 gsap-reveal" role="tablist">
           <?php $aktif = 'active show'; // hanya tab pertama yang aktif ?>
-          <?php foreach ($menu as $slug => $kategori) : ?>
+          <?php foreach ($menu as $id => $kategori) : ?>
             <li class="nav-item" role="presentation">
-              <a class="nav-link <?= $aktif ?>" data-bs-toggle="tab" data-bs-target="#menu-<?= esc($slug) ?>" role="tab">
+              <button type="button" class="nav-link <?= $aktif ?>" data-bs-toggle="tab" data-bs-target="#menu-<?= esc($id, 'attr') ?>" role="tab">
                 <h4><?= esc($kategori['label']) ?></h4>
-              </a>
+              </button>
             </li>
             <?php $aktif = ''; ?>
           <?php endforeach ?>
@@ -89,27 +93,30 @@
 
         <div class="tab-content">
           <?php $aktif = 'active show'; ?>
-          <?php foreach ($menu as $slug => $kategori) : ?>
-            <div class="tab-pane fade <?= $aktif ?>" id="menu-<?= esc($slug) ?>" role="tabpanel">
+          <?php foreach ($menu as $id => $kategori) : ?>
+            <div class="tab-pane fade <?= $aktif ?>" id="menu-<?= esc($id, 'attr') ?>" role="tabpanel">
               <div class="tab-header text-center">
                 <p>Kategori</p>
                 <h3><?= esc($kategori['label']) ?></h3>
               </div>
               <div class="row gy-4">
-                <?php foreach ($kategori['items'] as [$nama, $deskripsi, $harga, $gambar]) : ?>
+                <?php foreach ($kategori['items'] as $item) : ?>
+                  <?php $foto = \App\Models\MenuModel::urlFoto($item['foto']); ?>
                   <div class="col-lg-4 col-md-6">
                     <div class="menu-item">
-                      <!-- GANTI GAMBAR MENU: rasio 1:1, disarankan 600x600 px (nama file diatur di Controller Home) -->
-                      <a href="<?= base_url('assets/img/menu/' . $gambar) ?>" class="glightbox">
-                        <img src="<?= base_url('assets/img/menu/' . $gambar) ?>" class="menu-img img-fluid" alt="<?= esc($nama, 'attr') ?>">
+                      <a href="<?= esc($foto, 'attr') ?>" class="glightbox">
+                        <img src="<?= esc($foto, 'attr') ?>" class="menu-img img-fluid" style="aspect-ratio: 1; object-fit: cover;" alt="<?= esc($item['nama_menu'], 'attr') ?>">
                       </a>
-                      <h4><?= esc($nama) ?></h4>
-                      <p class="ingredients"><?= esc($deskripsi) ?></p>
+                      <h4><?= esc($item['nama_menu']) ?></h4>
+                      <p class="ingredients"><?= esc($item['deskripsi'] ?? '') ?></p>
                       <!-- number_format() mengubah 25000 menjadi 25.000 -->
-                      <p class="price">Rp <?= number_format($harga, 0, ',', '.') ?></p>
+                      <p class="price">Rp <?= number_format($item['harga'], 0, ',', '.') ?></p>
                     </div>
                   </div>
                 <?php endforeach ?>
+                <?php if (! $kategori['items']) : ?>
+                  <p class="text-center">Belum ada menu di kategori ini.</p>
+                <?php endif ?>
               </div>
             </div>
             <?php $aktif = ''; ?>
@@ -118,7 +125,7 @@
       </div>
     </section><!-- /Menu Section -->
 
-    <!-- Book A Table Section (Nantinya terhubung ke Controller CI4 Reservasi) -->
+    <!-- Book A Table Section (disimpan oleh Controller Reservasi) -->
     <section id="book-a-table" class="book-a-table section">
       <div class="container section-title gsap-reveal">
         <h2>Reservasi Meja</h2>
@@ -136,35 +143,32 @@
               <!-- csrf_field() = token pengaman form CI4 -->
               <?= csrf_field() ?>
 
-              <!-- session()->getFlashdata() mengambil pesan sekali tampil dari Controller -->
-              <?php if (session()->getFlashdata('pesan')) : ?>
-                <!-- esc() mencegah teks dijalankan sebagai HTML/script (XSS) -->
-                <div class="alert alert-info"><?= esc(session()->getFlashdata('pesan')) ?></div>
-              <?php endif ?>
+              <!-- Flashdata sukses / gagal dari Controller (partial yang sama dengan admin) -->
+              <?= $this->include('admin/_alert') ?>
 
               <div class="row gy-4">
                 <div class="col-lg-4 col-md-6">
-                  <input type="text" name="name" class="form-control" id="name" placeholder="Nama Lengkap" required>
+                  <input type="text" name="name" class="form-control" id="name" placeholder="Nama Lengkap" value="<?= esc(old('name', '', false), 'attr') ?>" required>
                 </div>
                 <div class="col-lg-4 col-md-6">
-                  <input type="email" class="form-control" name="email" id="email" placeholder="Alamat Email" required>
+                  <input type="email" class="form-control" name="email" id="email" placeholder="Alamat Email" value="<?= esc(old('email', '', false), 'attr') ?>" required>
                 </div>
                 <div class="col-lg-4 col-md-6">
-                  <input type="text" class="form-control" name="phone" id="phone" placeholder="Nomor HP / WhatsApp" required>
+                  <input type="text" class="form-control" name="phone" id="phone" placeholder="Nomor HP / WhatsApp" value="<?= esc(old('phone', '', false), 'attr') ?>" required>
                 </div>
                 <div class="col-lg-4 col-md-6">
-                  <input type="date" name="date" class="form-control" id="date" required>
+                  <input type="date" name="date" class="form-control" id="date" value="<?= esc(old('date', '', false), 'attr') ?>" required>
                 </div>
                 <div class="col-lg-4 col-md-6">
-                  <input type="time" class="form-control" name="time" id="time" required>
+                  <input type="time" class="form-control" name="time" id="time" value="<?= esc(old('time', '', false), 'attr') ?>" required>
                 </div>
                 <div class="col-lg-4 col-md-6">
-                  <input type="number" class="form-control" name="people" id="people" min="1" placeholder="Jumlah Tamu" required>
+                  <input type="number" class="form-control" name="people" id="people" min="1" placeholder="Jumlah Tamu" value="<?= esc(old('people', '', false), 'attr') ?>" required>
                 </div>
               </div>
 
               <div class="form-group mt-3">
-                <textarea class="form-control" name="message" rows="4" placeholder="Catatan tambahan (opsional, mis. area dekat jendela)"></textarea>
+                <textarea class="form-control" name="message" rows="4" placeholder="Catatan tambahan (opsional, mis. area dekat jendela)" maxlength="500"><?= esc(old('message', '', false)) ?></textarea>
               </div>
 
               <div class="text-center mt-4">

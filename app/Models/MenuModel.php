@@ -13,6 +13,21 @@ class MenuModel extends Model
     // Hanya kolom ini yang boleh diisi lewat insert()/update()
     protected $allowedFields = ['kategori_id', 'nama_menu', 'deskripsi', 'harga', 'foto'];
 
+    // Folder foto unggahan, relatif terhadap public/
+    public const FOLDER_UPLOAD = 'uploads/menu/';
+
+    // Cari foto di folder upload, lalu gambar bawaan; jika tidak ada pakai logo
+    public static function urlFoto(?string $nama): string
+    {
+        foreach ([self::FOLDER_UPLOAD, 'assets/img/menu/'] as $folder) {
+            if ($nama && is_file(FCPATH . $folder . $nama)) {
+                return base_url($folder . $nama);
+            }
+        }
+
+        return base_url('assets/img/logo.png');
+    }
+
     // Daftar menu beserta nama & slug kategorinya. Isi $slug untuk menyaring satu kategori.
     public function getMenuDenganKategori(?string $slug = null): array
     {
