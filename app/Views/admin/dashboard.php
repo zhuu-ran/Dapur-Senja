@@ -5,6 +5,11 @@
 <?= $this->section('content') ?>
 <h1 class="h3 mb-4">Dashboard</h1>
 
+<!-- Pesan sukses login (flashdata dari Auth::attemptLogin) -->
+<?php if (session()->getFlashdata('sukses')) : ?>
+  <div class="alert alert-success" role="alert"><?= esc(session()->getFlashdata('sukses')) ?></div>
+<?php endif ?>
+
 <!-- 4 kartu statistik (data dari Controller) -->
 <div class="row g-3 mb-4">
   <?php foreach ($statistik as [$label, $angka, $ikon]) : ?>

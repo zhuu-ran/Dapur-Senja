@@ -17,10 +17,12 @@ $routes->post('reservasi', 'Reservasi::simpan');
 
 // Login admin
 $routes->get('login', 'Auth::login');
-$routes->post('login', 'Auth::proses');
+$routes->post('login', 'Auth::attemptLogin', ['filter' => 'csrf']); // csrf = cek token form
+$routes->get('logout', 'Auth::logout');
 
-// Kelompok URL /admin/... (filter login dipasang di tahap berikutnya)
-$routes->group('admin', static function ($routes) {
+// Semua URL /admin/... wajib login (filter 'auth')
+$routes->group('admin', ['filter' => 'auth'], static function ($routes) {
     $routes->get('/', 'Admin\Dashboard::index');
     $routes->get('dashboard', 'Admin\Dashboard::index');
+    // Route CRUD nanti ditaruh di dalam grup ini agar ikut terlindungi
 });
