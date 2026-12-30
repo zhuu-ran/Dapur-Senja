@@ -12,17 +12,20 @@
             <h2 class="text-center mb-1 fw-semibold">Login Admin</h2>
             <p class="text-center text-muted small mb-4">Masuk untuk mengelola menu &amp; reservasi Dapur Senja.</p>
 
-            <!-- Pesan dari Controller Auth -->
-            <?php if (session()->getFlashdata('pesan')) : ?>
-              <div class="alert alert-warning small"><?= esc(session()->getFlashdata('pesan')) ?></div>
+            <!-- Flashdata dari Auth / AuthFilter: tampil sekali -->
+            <?php if (session()->getFlashdata('error')) : ?>
+              <div class="alert alert-danger small" role="alert"><?= esc(session()->getFlashdata('error')) ?></div>
+            <?php endif ?>
+            <?php if (session()->getFlashdata('sukses')) : ?>
+              <div class="alert alert-success small" role="alert"><?= esc(session()->getFlashdata('sukses')) ?></div>
             <?php endif ?>
 
-            <!-- Dikirim ke route POST /login (Auth::proses) -->
+            <!-- Dikirim ke route POST /login (Auth::attemptLogin) -->
             <form action="<?= site_url('login') ?>" method="post">
               <?= csrf_field() ?>
               <div class="mb-3">
                 <label for="email" class="form-label small fw-semibold">Email</label>
-                <input type="email" id="email" name="email" class="form-control rounded-3" placeholder="admin@dapursenja.id" required>
+                <input type="email" id="email" name="email" class="form-control rounded-3" value="<?= esc(session()->getFlashdata('email') ?? '', 'attr') ?>" placeholder="admin@dapursenja.id" required>
               </div>
               <div class="mb-4">
                 <label for="password" class="form-label small fw-semibold">Password</label>

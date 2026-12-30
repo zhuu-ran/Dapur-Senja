@@ -3,28 +3,26 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Models\KategoriMenuModel;
+use App\Models\MenuModel;
+use App\Models\ReservasiModel;
 
 class Dashboard extends BaseController
 {
     public function index(): string
     {
-        // Data contoh. Nanti diganti hitungan dan data dari Model.
-        $data = [
-            // [label, angka, ikon Bootstrap Icons]
-            'statistik' => [
-                ['Total Menu', 12, 'bi-journal-text'],
-                ['Reservasi Hari Ini', 3, 'bi-calendar-event'],
-                ['Menunggu Konfirmasi', 2, 'bi-hourglass-split'],
-                ['Total Reservasi', 24, 'bi-people'],
-            ],
-            // [nama, tanggal, jam, jumlah tamu, status]
-            'reservasi' => [
-                ['Andi Saputra', '30-12-2026', '18.00', 4, 'Menunggu'],
-                ['Siti Rahma', '30-12-2026', '19.00', 2, 'Dikonfirmasi'],
-                ['Budi Santoso', '30-12-2026', '19.30', 6, 'Menunggu'],
-            ],
-        ];
+        $reservasi = new ReservasiModel();
 
-        return view('admin/dashboard', $data);
+        return view('admin/dashboard', [
+            // [label, angka, ikon]
+            'statistik' => [
+                ['Total Kategori', (new KategoriMenuModel())->countAllResults(), 'bi-tags'],
+                ['Total Menu', (new MenuModel())->countAllResults(), 'bi-journal-text'],
+                ['Total Reservasi', $reservasi->countAllResults(), 'bi-people'],
+                ['Reservasi Menunggu', $reservasi->where('status', 'Menunggu')->countAllResults(), 'bi-hourglass-split'],
+            ],
+            // 5 data terbaru masuk
+            'reservasi' => $reservasi->orderBy('created_at', 'DESC')->orderBy('id', 'DESC')->findAll(5),
+        ]);
     }
 }
