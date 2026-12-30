@@ -1,16 +1,16 @@
 <?= $this->extend('layout/admin') ?>
-
 <?= $this->section('title') ?>Dashboard - Dapur Senja<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
-<h1 class="h3 mb-4">Dashboard</h1>
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Dashboard</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="<?= site_url('admin/reservasi') ?>" class="btn btn-senja rounded-pill">Kelola Reservasi</a>
+    <a href="<?= site_url('admin/kategori') ?>" class="btn btn-outline-secondary rounded-pill">Kelola Kategori</a>
+    <a href="<?= site_url('logout') ?>" class="btn btn-outline-secondary rounded-pill">Logout</a>
+  </div>
+</div>
+<?= $this->include('admin/_alert') ?>
 
-<!-- Pesan sukses login (flashdata dari Auth::attemptLogin) -->
-<?php if (session()->getFlashdata('sukses')) : ?>
-  <div class="alert alert-success" role="alert"><?= esc(session()->getFlashdata('sukses')) ?></div>
-<?php endif ?>
-
-<!-- 4 kartu statistik (data dari Controller) -->
 <div class="row g-3 mb-4">
   <?php foreach ($statistik as [$label, $angka, $ikon]) : ?>
     <div class="col-sm-6 col-xl-3">
@@ -27,31 +27,22 @@
   <?php endforeach ?>
 </div>
 
-<!-- Tabel reservasi ringkas -->
 <div class="card border-0 shadow-sm rounded-4">
-  <div class="card-body">
+  <div class="card-body table-responsive">
     <h2 class="h5 mb-3">Reservasi Terbaru</h2>
-    <!-- table-responsive: tabel bisa digeser di HP -->
-    <div class="table-responsive">
-      <table class="table align-middle text-nowrap mb-0">
-        <thead>
-          <tr><th>Nama</th><th>Tanggal</th><th>Jam</th><th>Tamu</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <?php foreach ($reservasi as [$nama, $tanggal, $jam, $tamu, $status]) : ?>
-            <tr>
-              <td><?= esc($nama) ?></td>
-              <td><?= esc($tanggal) ?></td>
-              <td><?= esc($jam) ?></td>
-              <td><?= esc($tamu) ?></td>
-              <td>
-                <span class="badge rounded-pill <?= $status === 'Dikonfirmasi' ? 'text-bg-success' : 'text-bg-warning' ?>"><?= esc($status) ?></span>
-              </td>
-            </tr>
-          <?php endforeach ?>
-        </tbody>
-      </table>
-    </div>
+    <table class="table align-middle text-nowrap mb-0">
+      <tr><th>Nama</th><th>Tanggal</th><th>Jam</th><th>Tamu</th><th>Status</th></tr>
+      <?php foreach ($reservasi as $r) : ?>
+        <tr>
+          <td><?= esc($r['nama']) ?></td>
+          <td><?= date('d-m-Y', strtotime($r['tanggal'])) ?></td>
+          <td><?= esc(substr($r['jam'], 0, 5)) ?></td>
+          <td><?= esc($r['jumlah_tamu']) ?></td>
+          <td><span class="badge rounded-pill text-bg-<?= ['Menunggu' => 'warning', 'Dikonfirmasi' => 'primary', 'Selesai' => 'success', 'Batal' => 'danger'][$r['status']] ?? 'secondary' ?>"><?= esc($r['status']) ?></span></td>
+        </tr>
+      <?php endforeach ?>
+      <?php if (! $reservasi) : ?><tr><td colspan="5" class="text-muted">Belum ada reservasi.</td></tr><?php endif ?>
+    </table>
   </div>
 </div>
 <?= $this->endSection() ?>

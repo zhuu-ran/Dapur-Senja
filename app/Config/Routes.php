@@ -20,9 +20,22 @@ $routes->get('login', 'Auth::login');
 $routes->post('login', 'Auth::attemptLogin', ['filter' => 'csrf']); // csrf = cek token form
 $routes->get('logout', 'Auth::logout');
 
-// Semua URL /admin/... wajib login (filter 'auth')
-$routes->group('admin', ['filter' => 'auth'], static function ($routes) {
+// Semua URL /admin/... wajib login ('auth') dan form POST dicek token-nya ('csrf').
+// Jangan beri 'filter' per route di grup ini: bisa menimpa filter auth milik grup.
+$routes->group('admin', ['filter' => ['auth', 'csrf']], static function ($routes) {
     $routes->get('/', 'Admin\Dashboard::index');
     $routes->get('dashboard', 'Admin\Dashboard::index');
-    // Route CRUD nanti ditaruh di dalam grup ini agar ikut terlindungi
+
+    // CRUD Kategori dan Reservasi (pola route-nya sama)
+    foreach (['kategori' => 'Admin\Kategori', 'reservasi' => 'Admin\Reservasi'] as $url => $c) {
+        $routes->get($url, "$c::index");
+        $routes->get("$url/tambah", "$c::tambah");
+        $routes->post("$url/simpan", "$c::simpan");
+        $routes->get("$url/edit/(:num)", "$c::edit/$1");
+        $routes->post("$url/update/(:num)", "$c::simpan/$1");
+        $routes->post("$url/hapus/(:num)", "$c::hapus/$1");
+    }
+
+    // Ubah status cepat
+    $routes->post('reservasi/status/(:num)', 'Admin\Reservasi::status/$1');
 });
