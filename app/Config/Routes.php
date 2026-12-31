@@ -13,29 +13,32 @@ $routes->get('/', 'Home::index');
 
 // Reservasi (form di beranda dikirim dengan method POST)
 $routes->get('reservasi', 'Reservasi::index');
-$routes->post('reservasi', 'Reservasi::simpan', ['filter' => 'csrf']);
+$routes->post('reservasi', 'Reservasi::simpan');
 
 // Login admin
 $routes->get('login', 'Auth::login');
 $routes->post('login', 'Auth::attemptLogin', ['filter' => 'csrf']); // csrf = cek token form
 $routes->get('logout', 'Auth::logout');
 
-// Semua URL /admin/... wajib login ('auth') dan form POST dicek token-nya ('csrf').
-// Jangan beri 'filter' per route di grup ini: bisa menimpa filter auth milik grup.
+// Semua URL /admin/... wajib login (auth) dan kiriman form dicek tokennya (csrf)
 $routes->group('admin', ['filter' => ['auth', 'csrf']], static function ($routes) {
     $routes->get('/', 'Admin\Dashboard::index');
     $routes->get('dashboard', 'Admin\Dashboard::index');
 
-    // CRUD Kategori, Menu, dan Reservasi (pola route-nya sama)
-    foreach (['kategori' => 'Admin\Kategori', 'menu' => 'Admin\Menu', 'reservasi' => 'Admin\Reservasi'] as $url => $c) {
-        $routes->get($url, "$c::index");
-        $routes->get("$url/tambah", "$c::tambah");
-        $routes->post("$url/simpan", "$c::simpan");
-        $routes->get("$url/edit/(:num)", "$c::edit/$1");
-        $routes->post("$url/update/(:num)", "$c::simpan/$1");
-        $routes->post("$url/hapus/(:num)", "$c::hapus/$1");
-    }
+    // CRUD Kategori; (:num) = angka id di URL, diteruskan sebagai $1
+    $routes->get('kategori', 'Admin\Kategori::index');
+    $routes->get('kategori/baru', 'Admin\Kategori::baru');
+    $routes->post('kategori/simpan', 'Admin\Kategori::simpan');
+    $routes->get('kategori/edit/(:num)', 'Admin\Kategori::edit/$1');
+    $routes->post('kategori/update/(:num)', 'Admin\Kategori::update/$1');
+    $routes->post('kategori/hapus/(:num)', 'Admin\Kategori::hapus/$1');
 
-    // Ubah status cepat
+    // CRUD Reservasi
+    $routes->get('reservasi', 'Admin\Reservasi::index');
+    $routes->get('reservasi/baru', 'Admin\Reservasi::baru');
+    $routes->post('reservasi/simpan', 'Admin\Reservasi::simpan');
+    $routes->get('reservasi/edit/(:num)', 'Admin\Reservasi::edit/$1');
+    $routes->post('reservasi/update/(:num)', 'Admin\Reservasi::update/$1');
     $routes->post('reservasi/status/(:num)', 'Admin\Reservasi::status/$1');
+    $routes->post('reservasi/hapus/(:num)', 'Admin\Reservasi::hapus/$1');
 });
