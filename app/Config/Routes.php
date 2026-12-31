@@ -41,4 +41,12 @@ $routes->group('admin', ['filter' => ['auth', 'csrf']], static function ($routes
     $routes->post('reservasi/update/(:num)', 'Admin\Reservasi::update/$1');
     $routes->post('reservasi/status/(:num)', 'Admin\Reservasi::status/$1');
     $routes->post('reservasi/hapus/(:num)', 'Admin\Reservasi::hapus/$1');
+
+    // CRUD Menu
+    $routes->get('menu', 'Admin\Menu::index');
+    $routes->get('menu/baru', 'Admin\Menu::baru');
+    $routes->post('menu/simpan', 'Admin\Menu::simpan');
+    $routes->get('menu/edit/(:num)', 'Admin\Menu::edit/$1');
+    $routes->post('menu/update/(:num)', 'Admin\Menu::update/$1');
+    $routes->post('menu/hapus/(:num)', 'Admin\Menu::hapus/$1');
 });
