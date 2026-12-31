@@ -13,7 +13,7 @@ $routes->get('/', 'Home::index');
 
 // Reservasi (form di beranda dikirim dengan method POST)
 $routes->get('reservasi', 'Reservasi::index');
-$routes->post('reservasi', 'Reservasi::simpan');
+$routes->post('reservasi', 'Reservasi::simpan', ['filter' => 'csrf']);
 
 // Login admin
 $routes->get('login', 'Auth::login');
@@ -26,8 +26,8 @@ $routes->group('admin', ['filter' => ['auth', 'csrf']], static function ($routes
     $routes->get('/', 'Admin\Dashboard::index');
     $routes->get('dashboard', 'Admin\Dashboard::index');
 
-    // CRUD Kategori dan Reservasi (pola route-nya sama)
-    foreach (['kategori' => 'Admin\Kategori', 'reservasi' => 'Admin\Reservasi'] as $url => $c) {
+    // CRUD Kategori, Menu, dan Reservasi (pola route-nya sama)
+    foreach (['kategori' => 'Admin\Kategori', 'menu' => 'Admin\Menu', 'reservasi' => 'Admin\Reservasi'] as $url => $c) {
         $routes->get($url, "$c::index");
         $routes->get("$url/tambah", "$c::tambah");
         $routes->post("$url/simpan", "$c::simpan");
