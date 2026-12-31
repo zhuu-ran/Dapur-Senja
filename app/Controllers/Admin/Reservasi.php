@@ -5,116 +5,133 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Models\ReservasiModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
+use CodeIgniter\HTTP\RedirectResponse;
 
 class Reservasi extends BaseController
 {
-    // Harus sama dengan ENUM di database
-    private const STATUS = ['Menunggu', 'Dikonfirmasi', 'Selesai', 'Batal'];
+    private ReservasiModel $model;
 
+    public function __construct()
+    {
+        $this->model = new ReservasiModel();
+    }
+
+    // Daftar reservasi + filter status dari URL (?status=Menunggu)
     public function index(): string
     {
-        $filter = $this->request->getGet('status');
-        $model  = new ReservasiModel();
+        $filter = (string) $this->request->getGet('status'); // getGet() = $_GET
 
-        // Filter hanya dipakai jika nilainya dikenal; selain itu tampil semua
-        if (in_array($filter, self::STATUS, true)) {
-            $model->where('status', $filter);
+        // Hanya status yang dikenal yang dipakai menyaring; selain itu tampil semua
+        if (isset(ReservasiModel::STATUS[$filter])) {
+            $this->model->where('status', $filter);
         } else {
-            $filter = null;
+            $filter = '';
         }
 
         return view('admin/reservasi/index', [
-            'reservasi'  => $model->orderBy('tanggal', 'DESC')->orderBy('jam', 'DESC')->findAll(),
-            'filter'     => $filter,
-            'daftar'     => self::STATUS,
+            'reservasi' => $this->model->orderBy('tanggal', 'DESC')->orderBy('jam', 'DESC')->findAll(),
+            'filter'    => $filter,
+            'badge'     => ReservasiModel::STATUS,
         ]);
     }
 
-    public function tambah(): string
+    public function baru(): string
     {
-        return view('admin/reservasi/form', ['r' => null, 'daftar' => self::STATUS]);
+        return view('admin/reservasi/form', ['reservasi' => null, 'badge' => ReservasiModel::STATUS]);
     }
 
     public function edit(int $id): string
     {
-        return view('admin/reservasi/form', ['r' => $this->cari($id), 'daftar' => self::STATUS]);
+        return view('admin/reservasi/form', ['reservasi' => $this->cari($id), 'badge' => ReservasiModel::STATUS]);
     }
 
-    public function simpan(?int $id = null)
+    public function simpan(): RedirectResponse
     {
-        if ($id !== null) {
-            $this->cari($id);
+        return $this->proses();
+    }
+
+    public function update(int $id): RedirectResponse
+    {
+        $this->cari($id);
+
+        return $this->proses($id);
+    }
+
+    // Ubah status cepat langsung dari tabel
+    public function status(int $id): RedirectResponse
+    {
+        $this->cari($id);
+
+        $status = (string) $this->request->getPost('status');
+        $filter = (string) $this->request->getPost('filter');
+
+        // Kembali ke tab filter yang sedang dibuka
+        $url    = site_url('admin/reservasi') . (isset(ReservasiModel::STATUS[$filter]) ? '?status=' . $filter : '');
+        $tujuan = redirect()->to($url);
+
+        if (! isset(ReservasiModel::STATUS[$status])) {
+            return $tujuan->with('error', 'Status tidak dikenal.');
         }
 
-        // [label, aturan]
-        $kolom = [
-            'nama'        => ['Nama', 'required|max_length[100]'],
-            'email'       => ['Email', 'required|valid_email|max_length[150]'],
-            'no_hp'       => ['No. HP', 'required|min_length[8]|max_length[20]'],
-            'tanggal'     => ['Tanggal', 'required|valid_date[Y-m-d]'],
-            'jam'         => ['Jam', 'required|valid_date[H:i]'],
-            'jumlah_tamu' => ['Jumlah tamu', 'required|is_natural_no_zero|less_than_equal_to[100]'],
-            'catatan'     => ['Catatan', 'permit_empty|max_length[500]'],
-            'status'      => ['Status', 'required|in_list[' . implode(',', self::STATUS) . ']'],
+        $this->model->update($id, ['status' => $status]);
+
+        return $tujuan->with('sukses', 'Status reservasi diubah menjadi ' . $status . '.');
+    }
+
+    public function hapus(int $id): RedirectResponse
+    {
+        $this->cari($id);
+        $this->model->delete($id);
+
+        return redirect()->to(site_url('admin/reservasi'))->with('sukses', 'Reservasi berhasil dihapus.');
+    }
+
+    // Dipakai bersama oleh tambah ($id null) dan edit ($id terisi)
+    private function proses(?int $id = null): RedirectResponse
+    {
+        // Aturan validasi bawaan CI4: [label, aturan]
+        $aturan = [
+            'nama'        => ['label' => 'Nama', 'rules' => 'required|max_length[100]'],
+            'email'       => ['label' => 'Email', 'rules' => 'required|valid_email|max_length[150]'],
+            'no_hp'       => ['label' => 'Nomor HP', 'rules' => ['required', 'regex_match[/^[0-9+\- ]{8,20}$/]']],
+            'tanggal'     => ['label' => 'Tanggal', 'rules' => 'required|valid_date[Y-m-d]'],
+            'jam'         => ['label' => 'Jam', 'rules' => 'required|valid_date[H:i]'],
+            'jumlah_tamu' => ['label' => 'Jumlah tamu', 'rules' => 'required|is_natural_no_zero|less_than_equal_to[100]'],
+            'catatan'     => ['label' => 'Catatan', 'rules' => 'permit_empty|max_length[500]'],
+            'status'      => ['label' => 'Status', 'rules' => 'required|in_list[' . implode(',', array_keys(ReservasiModel::STATUS)) . ']'],
         ];
+
+        // Pesan error berbahasa Indonesia; {field} diganti label di atas
         $pesan = [
             'required'           => '{field} wajib diisi.',
-            'valid_email'        => 'Format email tidak valid.',
-            'valid_date'         => 'Format {field} tidak valid.',
-            'min_length'         => '{field} minimal {param} karakter.',
             'max_length'         => '{field} maksimal {param} karakter.',
+            'valid_email'        => 'Format email tidak valid.',
+            'regex_match'        => '{field} harus 8-20 karakter berupa angka.',
+            'valid_date'         => '{field} tidak valid.',
             'is_natural_no_zero' => '{field} harus angka lebih dari 0.',
-            'less_than_equal_to' => '{field} maksimal {param}.',
+            'less_than_equal_to' => '{field} maksimal {param} orang.',
             'in_list'            => '{field} tidak dikenal.',
         ];
-        $aturan = [];
-        foreach ($kolom as $nama => [$label, $rules]) {
-            $aturan[$nama] = ['label' => $label, 'rules' => $rules, 'errors' => $pesan];
+        foreach (array_keys($aturan) as $kolom) {
+            $aturan[$kolom]['errors'] = $pesan;
         }
 
         if (! $this->validate($aturan)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        // Hanya kolom yang lolos validasi yang disimpan
-        $data = array_intersect_key($this->validator->getValidated(), $kolom);
-        $data['catatan'] = ($data['catatan'] ?? '') ?: null;
+        // Ambil hanya kolom yang ada di aturan
+        $data = $this->request->getPost(array_keys($aturan));
+        $data['catatan'] = trim((string) $data['catatan']) ?: null; // kosong disimpan NULL
 
-        $model = new ReservasiModel();
-        $id === null ? $model->insert($data) : $model->update($id, $data);
+        $id ? $this->model->update($id, $data) : $this->model->insert($data);
 
-        return redirect()->to(site_url('admin/reservasi'))->with('sukses', 'Reservasi berhasil disimpan.');
-    }
-
-    public function status(int $id)
-    {
-        $this->cari($id);
-        $status = $this->request->getPost('status');
-
-        if (! in_array($status, self::STATUS, true)) {
-            return redirect()->back()->with('error', 'Status tidak dikenal.');
-        }
-
-        (new ReservasiModel())->update($id, ['status' => $status]);
-
-        return redirect()->back()->with('sukses', 'Status reservasi diperbarui.');
-    }
-
-    public function hapus(int $id)
-    {
-        $this->cari($id);
-        (new ReservasiModel())->delete($id);
-
-        return redirect()->back()->with('sukses', 'Reservasi berhasil dihapus.');
+        return redirect()->to(site_url('admin/reservasi'))
+            ->with('sukses', $id ? 'Reservasi berhasil diperbarui.' : 'Reservasi berhasil ditambahkan.');
     }
 
     private function cari(int $id): array
     {
-        $data = (new ReservasiModel())->find($id);
-        if ($data === null) {
-            throw PageNotFoundException::forPageNotFound();
-        }
-
-        return $data;
+        return $this->model->find($id) ?? throw PageNotFoundException::forPageNotFound();
     }
 }

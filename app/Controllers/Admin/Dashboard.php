@@ -13,16 +13,20 @@ class Dashboard extends BaseController
     {
         $reservasi = new ReservasiModel();
 
-        return view('admin/dashboard', [
-            // [label, angka, ikon]
+        $data = [
+            // countAllResults() = SELECT COUNT(*) dari tabel
+            // [label, angka, ikon Bootstrap Icons]
             'statistik' => [
                 ['Total Kategori', (new KategoriMenuModel())->countAllResults(), 'bi-tags'],
                 ['Total Menu', (new MenuModel())->countAllResults(), 'bi-journal-text'],
                 ['Total Reservasi', $reservasi->countAllResults(), 'bi-people'],
                 ['Reservasi Menunggu', $reservasi->where('status', 'Menunggu')->countAllResults(), 'bi-hourglass-split'],
             ],
-            // 5 data terbaru masuk
-            'reservasi' => $reservasi->orderBy('created_at', 'DESC')->orderBy('id', 'DESC')->findAll(5),
-        ]);
+            // 5 reservasi yang paling baru masuk
+            'terbaru' => $reservasi->orderBy('created_at', 'DESC')->orderBy('id', 'DESC')->findAll(5),
+            'badge'   => ReservasiModel::STATUS,
+        ];
+
+        return view('admin/dashboard', $data);
     }
 }
