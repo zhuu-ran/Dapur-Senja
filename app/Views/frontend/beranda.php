@@ -26,6 +26,32 @@
       </div>
     </section><!-- /Hero Section -->
 
+    <!-- Keunggulan Section (statis) -->
+    <section id="keunggulan" class="keunggulan section">
+      <div class="container">
+        <div class="row gy-4">
+          <?php
+          // [ikon Bootstrap Icons, judul, keterangan] - ubah teksnya di sini
+          $keunggulan = [
+              ['bi-basket', 'Bahan Segar', 'Bahan pilihan yang diolah segar setiap hari.'],
+              ['bi-fire', 'Rasa Nusantara', 'Resep dengan bumbu khas berbagai daerah.'],
+              ['bi-house-heart', 'Ruang Nyaman', 'Tempat bersih untuk keluarga, teman, dan rekan kerja.'],
+              ['bi-calendar-check', 'Reservasi Mudah', 'Pesan meja langsung dari website.'],
+          ];
+          ?>
+          <?php foreach ($keunggulan as [$ikon, $judul, $teks]) : ?>
+            <div class="col-lg-3 col-sm-6">
+              <div class="keunggulan-item">
+                <i class="bi <?= $ikon ?>"></i>
+                <h3><?= $judul ?></h3>
+                <p><?= $teks ?></p>
+              </div>
+            </div>
+          <?php endforeach ?>
+        </div>
+      </div>
+    </section><!-- /Keunggulan Section -->
+
     <!-- About Section (Statis) -->
     <section id="about" class="about section">
       <div class="container section-title gsap-reveal">
@@ -125,6 +151,36 @@
       </div>
     </section><!-- /Menu Section -->
 
+    <!-- Cara Reservasi Section (statis) -->
+    <section id="cara-reservasi" class="cara section">
+      <div class="container section-title gsap-reveal">
+        <h2>Cara Reservasi</h2>
+        <p>Tiga Langkah <span class="description-title">Mudah</span></p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+          <?php
+          // [judul, keterangan] - nomor urut dibuat otomatis
+          $langkah = [
+              ['Isi Formulir', 'Lengkapi nama, kontak, tanggal, jam, dan jumlah tamu.'],
+              ['Tunggu Konfirmasi', 'Admin memeriksa dan mengonfirmasi lewat telepon atau WhatsApp.'],
+              ['Datang & Nikmati', 'Datang sesuai jadwal, meja Anda sudah kami siapkan.'],
+          ];
+          ?>
+          <?php foreach ($langkah as $i => [$judul, $teks]) : ?>
+            <div class="col-md-4">
+              <div class="cara-item">
+                <span class="cara-nomor"><?= $i + 1 ?></span>
+                <h3><?= $judul ?></h3>
+                <p><?= $teks ?></p>
+              </div>
+            </div>
+          <?php endforeach ?>
+        </div>
+      </div>
+    </section><!-- /Cara Reservasi Section -->
+
     <!-- Book A Table Section (disimpan oleh Controller Reservasi) -->
     <section id="book-a-table" class="book-a-table section">
       <div class="container section-title gsap-reveal">
@@ -180,55 +236,51 @@
       </div>
     </section><!-- /Book A Table Section -->
 
-    <!-- Contact Section (Tanpa Google Maps & tanpa form kedua) -->
+    <!-- Contact Section: daftar kontak di kiri, jam buka di kanan -->
     <section id="contact" class="contact section">
-      <div class="container section-title gsap-reveal">
-        <h2>Kontak</h2>
-        <p>Informasi &amp; <span class="description-title">Jam Operasional</span></p>
-      </div>
+      <div class="container">
+        <div class="row g-5 align-items-stretch">
+          <div class="col-lg-7 kontak-kiri">
+            <span class="kontak-label">Kontak</span>
+            <h2 class="kontak-judul">Sampai Jumpa di <em>Dapur Senja</em></h2>
 
-      <div class="container gsap-reveal">
-        <div class="row gy-4">
-          <div class="col-md-6">
-            <div class="info-item d-flex align-items-center">
-              <i class="icon bi bi-geo-alt flex-shrink-0"></i>
-              <div>
-                <h3>Alamat</h3>
-                <p>Jl. Senja Raya No. 18, Bandung, Jawa Barat</p>
+            <?php
+            // [label, isi, link] - link null berarti teks biasa
+            $kontak = [
+                ['Alamat', 'Jl. Senja Raya No. 18, Bandung, Jawa Barat', null],
+                ['Telepon / WhatsApp', '+62 812-3456-7890', 'tel:+6281234567890'],
+                ['Email', 'halo@dapursenja.id', 'mailto:halo@dapursenja.id'],
+            ];
+            ?>
+            <?php foreach ($kontak as [$label, $isi, $link]) : ?>
+              <div class="kontak-baris">
+                <span><?= $label ?></span>
+                <?php if ($link) : ?>
+                  <a href="<?= $link ?>"><?= $isi ?></a>
+                <?php else : ?>
+                  <p><?= $isi ?></p>
+                <?php endif ?>
               </div>
-            </div>
+            <?php endforeach ?>
           </div>
 
-          <div class="col-md-6">
-            <div class="info-item d-flex align-items-center">
-              <i class="icon bi bi-telephone flex-shrink-0"></i>
-              <div>
-                <h3>Telepon / WhatsApp</h3>
-                <p>+62 812-3456-7890</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="info-item d-flex align-items-center">
-              <i class="icon bi bi-envelope flex-shrink-0"></i>
-              <div>
-                <h3>Email</h3>
-                <p>halo@dapursenja.id</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="info-item d-flex align-items-center">
-              <i class="icon bi bi-clock flex-shrink-0"></i>
-              <div>
-                <h3>Jam Buka</h3>
-                <p><strong>Senin–Minggu:</strong> 10.00 – 22.00 WIB</p>
-              </div>
+          <div class="col-lg-5">
+            <div class="kontak-jam">
+              <span class="kontak-label">Jam Buka</span>
+              <p class="jam-besar">10.00 – 22.00</p>
+              <p>Senin sampai Minggu (WIB)</p>
             </div>
           </div>
         </div>
       </div>
     </section><!-- /Contact Section -->
+
+    <!-- Banner Ajakan Section: ganti fotonya di glass.css (.ajakan) -->
+    <section id="ajakan" class="ajakan section">
+      <div class="container ajakan-isi">
+        <h2>Ada Momen yang Ingin Dirayakan?</h2>
+        <p>Pesan meja Anda dan nikmati hidangan Nusantara bersama orang terdekat.</p>
+        <a href="#book-a-table" class="ajakan-tombol">Reservasi Sekarang</a>
+      </div>
+    </section><!-- /Banner Ajakan Section -->
 <?= $this->endSection() ?>

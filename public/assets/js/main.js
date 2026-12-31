@@ -17,10 +17,24 @@
   if (typeof Lenis !== "undefined" && !reduceMotion) {
     lenis = new Lenis({
       lerp: 0.12,               // makin besar makin responsif, makin kecil makin "mengayun"
-      anchors: { offset: -80 }, // klik link #menu dll ikut halus, dikurangi tinggi navbar
       autoRaf: true             // Lenis menjalankan loop animasinya sendiri
     });
   }
+  // Klik link #menu, #contact, dll: tahan lompatan bawaan browser, lalu geser halus
+  if (lenis) {
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href*="#"]');
+      // Hanya link ke bagian di halaman yang sama (bukan "#" kosong atau foto preview)
+      if (!link || !link.hash || link.pathname !== location.pathname) return;
+      const tujuan = document.querySelector(link.hash);
+      if (!tujuan) return;
+      e.preventDefault();
+      history.pushState(null, "", link.hash);
+      lenis.start(); // menu mobile sempat mengunci scroll
+      lenis.scrollTo(tujuan, { duration: 1.2 });
+    });
+  }
+
   // Catatan dalam textarea tetap bisa digulir sendiri
   document.querySelectorAll("textarea").forEach((el) => el.setAttribute("data-lenis-prevent", ""));
   // Hal-hal yang berubah saat halaman digulir: bayangan header, tombol ke atas, menu aktif
@@ -104,8 +118,11 @@
   reveal("#about .col-lg-6:last-child", { x: 40 });   // dari kanan
   reveal("#menu .nav-tabs", { y: 20 });
   reveal("#menu .tab-content", { y: 40 });
+  reveal(".keunggulan-item", { y: 30 });
+  reveal(".cara-item", { y: 30 });
   reveal("#book-a-table .row.shadow-sm", { scale: 0.96 });
-  reveal("#contact .col-md-6", { y: 30 });
+  reveal(".ajakan-isi", { y: 30 });
+  reveal("#contact .row > div", { y: 30 });
   reveal(".footer .row > div", { y: 20 });
   reveal("main .card:not(.stat-card)", { y: 30 });      // kartu login
 
@@ -114,8 +131,10 @@
   document.querySelectorAll('#menu [data-bs-toggle="tab"]').forEach((tab) => {
     tab.addEventListener("shown.bs.tab", () => {
       const cols = document.querySelectorAll(tab.dataset.bsTarget + " .row > div");
-      gsap.fromTo(cols, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.08, clearProps: "all" });
+      gsap.fromTo(cols, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: "power2.out", clearProps: "all" });
       ScrollTrigger.refresh(); // tinggi halaman bisa berubah
+      // Geser halus ke deretan tab (sesudah refresh, supaya gesernya tidak dibatalkan)
+      if (lenis) lenis.scrollTo("#menu .nav-tabs", { offset: -120, duration: 0.9 });
     });
   });
 })();

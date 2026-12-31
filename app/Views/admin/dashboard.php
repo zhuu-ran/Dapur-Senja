@@ -3,28 +3,31 @@
 <?= $this->section('title') ?>Dashboard - Dapur Senja<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <h1 class="h3 mb-0">Dashboard</h1>
-  <!-- Tombol pintasan -->
-  <div class="d-flex gap-2">
-    <a href="<?= site_url('admin/reservasi') ?>" class="btn btn-senja btn-sm px-3">Kelola Reservasi</a>
-    <a href="<?= site_url('admin/kategori') ?>" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Kelola Kategori</a>
-  </div>
+<?php
+// Sapaan dan tanggal mengikuti waktu Indonesia (WIB)
+$sekarang = new DateTime('now', new DateTimeZone('Asia/Jakarta'));
+$jam      = (int) $sekarang->format('H');
+$sapaan   = $jam < 11 ? 'Selamat pagi' : ($jam < 15 ? 'Selamat siang' : ($jam < 18 ? 'Selamat sore' : 'Selamat malam'));
+?>
+<div class="sapaan mb-4">
+  <h1 class="h3 mb-1"><?= $sapaan ?>, <?= esc(session()->get('nama') ?? 'Admin') ?></h1>
+  <div class="opacity-75">Ringkasan Dapur Senja per <?= $sekarang->format('d-m-Y') ?></div>
 </div>
 
 <?= view('admin/_pesan') ?>
 
 <!-- 4 kartu statistik (dihitung dari database) -->
+<?php $warna = ['ikon-ungu', 'ikon-pink', 'ikon-biru', 'ikon-jingga']; ?>
 <div class="row g-3 mb-4">
-  <?php foreach ($statistik as [$label, $angka, $ikon]) : ?>
+  <?php foreach ($statistik as $i => [$label, $angka, $ikon]) : ?>
     <div class="col-sm-6 col-xl-3">
-      <div class="card stat-card border-0 shadow-sm rounded-4 h-100">
-        <div class="card-body d-flex justify-content-between align-items-center">
+      <div class="card stat-card border-0 h-100">
+        <div class="card-body d-flex align-items-center gap-3 p-4">
+          <span class="stat-ikon <?= $warna[$i % 4] ?>"><i class="bi <?= esc($ikon, 'attr') ?>"></i></span>
           <div>
-            <div class="text-muted small"><?= esc($label) ?></div>
-            <div class="fs-2 fw-bold"><?= esc($angka) ?></div>
+            <div class="fs-2 fw-bold lh-1"><?= esc($angka) ?></div>
+            <div class="text-muted small mt-1"><?= esc($label) ?></div>
           </div>
-          <i class="bi <?= esc($ikon, 'attr') ?>"></i>
         </div>
       </div>
     </div>

@@ -1,0 +1,399 @@
+/* =========================================================
+   Dapur Senja - tema elegan (dimuat SETELAH main.css)
+   Nama file tetap glass.css agar layout tidak perlu diubah.
+   ========================================================= */
+:root {
+  --default-font: "Manrope", system-ui, sans-serif;
+  --heading-font: "Cormorant Garamond", Georgia, serif;
+  --nav-font: "Manrope", system-ui, sans-serif;
+
+  /* Palet: indigo tua, gading, dan sedikit emas sebagai aksen */
+  --accent-color: #2d2766;
+  --accent-gelap: #1c1944;
+  --emas: #a98a54;
+  --gading: #f8f6f1;
+  --garis: #e7e2d8;
+  --default-color: #3f3d46;
+  --heading-color: #17152b;
+}
+
+body { background: #fff; }
+h1, h2, h3 { font-weight: 600; letter-spacing: 0; }
+
+/* ---------- Navbar ---------- */
+.header { background: #fff; padding: 18px 0; border-bottom: 1px solid var(--garis); }
+.scrolled .header { box-shadow: 0 6px 24px rgba(23, 21, 43, 0.06); }
+.header .logo h1 { font-size: 30px; font-weight: 700; letter-spacing: 0.01em; }
+.header .logo span { color: var(--emas); }
+
+.navmenu a, .navmenu a:focus {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4a4758;
+}
+.navmenu a:hover, .navmenu .active, .navmenu .active:focus { color: var(--heading-color); }
+@media (min-width: 1200px) {
+  .navmenu > ul > li { padding: 15px 18px; }
+  .navmenu > ul > li > a:before { height: 1px; bottom: -8px; background: var(--emas); }
+}
+
+/* Ikon user saat admin sudah login */
+.user-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+.user-admin i { font-size: 24px; line-height: 1; }
+@media (max-width: 1200px) {
+  .header .user-admin { order: 2; margin-right: 15px; }
+}
+
+/* ---------- Tombol: sudut tegas, huruf kapital renggang ---------- */
+.btn-senja,
+.btn-get-started,
+.btn-outline-senja,
+.header .btn-getstarted,
+.book-a-table .ds-reservation-form button[type="submit"],
+.admin-page .btn {
+  border-radius: 2px !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.btn-senja,
+.book-a-table .ds-reservation-form button[type="submit"] {
+  color: #fff;
+  background: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  padding: 11px 26px;
+}
+.btn-senja:hover,
+.book-a-table .ds-reservation-form button[type="submit"]:hover {
+  color: #fff;
+  background: var(--accent-gelap);
+  border-color: var(--accent-gelap);
+  transform: none;
+  box-shadow: none;
+}
+.header .btn-getstarted, .header .btn-getstarted:focus {
+  color: var(--accent-color);
+  background: transparent;
+  border: 1px solid var(--accent-color);
+  padding: 10px 22px;
+}
+.header .btn-getstarted:hover, .header .btn-getstarted:focus:hover {
+  color: #fff;
+  background: var(--accent-color);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Hero: foto penuh ---------- */
+.hero.ds-dot-grid {
+  min-height: 86vh;
+  text-align: center;
+  background: linear-gradient(rgba(17, 15, 35, 0.62), rgba(17, 15, 35, 0.62)),
+              url("../img/about.jpg") center / cover no-repeat; /* GANTI FOTO HERO di sini (1920x1080) */
+}
+.hero .row { justify-content: center !important; }
+.hero .col-lg-6 { width: 100%; max-width: 820px; align-items: center; }
+.hero .hero-img { display: none; }
+.hero h1 { color: #fff; font-size: clamp(3rem, 6.5vw, 5.4rem); line-height: 1.04; font-weight: 500; }
+.hero h1 .hero-accent-italic { color: #e3cb9c; font-weight: 500; }
+.hero p { color: rgba(255, 255, 255, 0.86); max-width: 600px; margin: 22px auto 34px; font-size: 16px; line-height: 1.8; }
+.hero .d-flex { justify-content: center; }
+.hero .btn-get-started, .hero .btn-outline-senja { padding: 15px 30px; border: 1px solid #fff; box-shadow: none; }
+.hero .btn-get-started { background: #fff; color: var(--heading-color); }
+.hero .btn-get-started:hover { background: #e3cb9c; border-color: #e3cb9c; color: var(--heading-color); transform: none; box-shadow: none; }
+.hero .btn-outline-senja { background: transparent; color: #fff; }
+.hero .btn-outline-senja:hover { background: #fff; color: var(--heading-color); }
+
+/* ---------- Judul bagian ---------- */
+section, .section { padding: 96px 0; }
+#menu, #contact { background: var(--gading); }
+.section-title { padding-bottom: 48px; }
+.section-title h2 { color: var(--emas); font-family: var(--default-font); font-size: 11px; font-weight: 700; letter-spacing: 0.32em; }
+.section-title h2::after { content: ""; display: block; width: 40px; height: 1px; margin: 14px auto 0; background: var(--emas); }
+.section-title p { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 500; }
+.section-title p .description-title { color: var(--accent-color); font-weight: 500; }
+
+/* ---------- Tentang ---------- */
+.about img { border-radius: 2px !important; }
+.about .book-a-table { border: 1px solid var(--emas); border-radius: 2px !important; }
+.about .book-a-table p { font-family: var(--heading-font); font-size: 32px; }
+.about .content ul i { color: var(--emas); }
+
+/* ---------- Menu ---------- */
+.menu .nav-tabs { gap: 34px; }
+.menu .nav-tabs .nav-link {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 0;
+}
+.menu .nav-tabs .nav-link h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.menu .nav-tabs .nav-link.active { background: transparent; color: var(--heading-color); border-color: var(--emas); box-shadow: none; }
+.menu .nav-tabs .nav-link.active h4 { color: var(--heading-color); }
+.menu .tab-content .tab-header { display: none; }
+.menu .tab-content .menu-item { border: 1px solid var(--garis); border-radius: 2px; padding: 32px 24px 24px; }
+.menu .tab-content .menu-item:hover { border-color: var(--emas); box-shadow: 0 18px 40px rgba(23, 21, 43, 0.07); }
+/* Foto menu ditampilkan utuh */
+.menu .tab-content .menu-item .menu-img { width: 100%; padding: 0 24px; object-fit: contain !important; }
+.menu .tab-content .menu-item h4 { font-family: var(--heading-font); font-size: 26px; font-weight: 600; margin-top: 8px; }
+.menu .tab-content .menu-item .price { font-family: var(--heading-font); font-size: 24px; color: var(--emas); }
+
+/* ---------- Reservasi & kontak ---------- */
+.book-a-table .row.shadow-sm { border: 1px solid var(--garis); border-radius: 2px !important; box-shadow: none !important; }
+.book-a-table .reservation-form-bg { background: var(--gading); }
+.form-control, .form-select,
+.book-a-table .ds-reservation-form input,
+.book-a-table .ds-reservation-form textarea { border-radius: 2px !important; border-color: #dcd6ca; background-color: #fff; }
+.contact .info-item { background: #fff; border: 1px solid var(--garis); border-radius: 2px; box-shadow: none; }
+.contact .info-item .icon { background: transparent; color: var(--emas); border: 1px solid var(--emas); }
+.contact .info-item h3 { font-family: var(--heading-font); font-size: 24px; color: var(--heading-color); }
+
+.footer.dark-background { background: var(--accent-gelap); }
+.footer .icon { color: var(--emas); }
+.scroll-top { border-radius: 2px; }
+.alert { border-radius: 2px; }
+
+/* Halaman login */
+main > .section[style] { background-color: var(--gading) !important; }
+main .card { border: 1px solid var(--garis) !important; border-radius: 2px !important; box-shadow: none !important; }
+
+/* ---------- Panel Admin ---------- */
+body.admin-page { background: var(--gading); font-family: var(--default-font); color: var(--default-color); }
+.admin-main { min-width: 0; }
+.admin-page .admin-sidebar { color: #fff; background: var(--accent-gelap) !important; }
+.admin-page .admin-sidebar .brand { font-size: 28px !important; }
+.admin-page .admin-sidebar .nav-link {
+  color: #b9b6d3;
+  border-radius: 0;
+  border-left: 2px solid transparent;
+  padding: 0.75rem 1rem;
+  font-size: 14px;
+}
+.admin-page .admin-sidebar .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.admin-page .admin-sidebar .nav-link.active { color: #fff; background: rgba(255, 255, 255, 0.08); border-left-color: var(--emas); }
+@media (min-width: 992px) {
+  .admin-page .admin-sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
+  .admin-page .admin-sidebar .offcanvas-body { flex-direction: column; }
+}
+.admin-topbar { background: #fff; border-bottom: 1px solid var(--garis); }
+.admin-page h1.h3 { font-size: 2.1rem; }
+.admin-page h2.h5 { font-size: 1.6rem; }
+.admin-page .btn-sm { padding: 7px 14px; }
+.thumb-menu { width: 60px; height: 60px; object-fit: contain; }
+.admin-page .table { --bs-table-bg: transparent; font-size: 14px; }
+.admin-page .table thead th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #8a8696; }
+.admin-page .badge { border-radius: 2px !important; font-weight: 600; }
+
+/* Dashboard */
+.sapaan { border-bottom: 1px solid var(--garis); padding-bottom: 20px; }
+.sapaan h1 { font-size: 2.4rem !important; }
+.stat-card { border-top: 2px solid var(--emas) !important; }
+.stat-ikon { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--garis); border-radius: 50%; }
+.stat-card .stat-ikon i { color: var(--accent-color); font-size: 19px; }
+.stat-card .fs-2 { font-family: var(--heading-font); font-size: 2.4rem !important; color: var(--heading-color); }
+
+/* Tabel di layar kecil berubah jadi kartu */
+@media (max-width: 991.98px) {
+  .admin-page .table thead { display: none; }
+  .admin-page .table, .admin-page .table tbody, .admin-page .table tr, .admin-page .table td { display: block; width: 100%; }
+  .admin-page .table tr { padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--garis); }
+  .admin-page .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border: 0;
+    padding: 6px 0;
+    text-align: right !important;
+    white-space: normal;
+    min-width: 0 !important;
+  }
+  .admin-page .table td::before { content: attr(data-label); font-weight: 700; color: #8a8696; text-align: left; }
+  .admin-page .table td[colspan] { justify-content: center; }
+  .admin-page .table td:has(> .small) { flex-wrap: wrap; gap: 2px; }
+  .admin-page .table td:has(> .small) > div { width: 100%; }
+  .admin-page .table td[data-label="Aksi"]::before { margin-right: auto; }
+}
+.hero .btn-get-started { font-weight: 700; }
+
+/* ---------- Keunggulan ---------- */
+.keunggulan.section { padding: 56px 0; background: var(--gading); border-bottom: 1px solid var(--garis); }
+.keunggulan-item { text-align: center; padding: 0 12px; }
+.keunggulan-item i { font-size: 30px; color: var(--emas); }
+.keunggulan-item h3 { font-size: 25px; margin: 12px 0 6px; }
+.keunggulan-item p { font-size: 14px; margin: 0; color: #6f6c7a; }
+
+/* ---------- Cara Reservasi ---------- */
+.cara.section { background: var(--gading); }
+.cara-item { height: 100%; text-align: center; background: #fff; border: 1px solid var(--garis); padding: 36px 28px; }
+.cara-nomor {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--emas);
+  border-radius: 50%;
+  font-family: var(--heading-font);
+  font-size: 26px;
+  color: var(--emas);
+}
+.cara-item h3 { font-size: 26px; margin: 18px 0 8px; }
+.cara-item p { font-size: 14px; margin: 0; color: #6f6c7a; }
+
+/* ---------- Banner ajakan ---------- */
+.ajakan.section {
+  text-align: center;
+  padding: 110px 0;
+  background: linear-gradient(rgba(17, 15, 35, 0.7), rgba(17, 15, 35, 0.7)),
+              url("../img/about-2.jpg") center / cover no-repeat; /* ganti foto banner di sini */
+}
+.ajakan h2 { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; }
+.ajakan p { color: rgba(255, 255, 255, 0.85); margin: 14px auto 30px; max-width: 520px; }
+.ajakan-tombol {
+  display: inline-block;
+  padding: 15px 32px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ajakan-tombol:hover { background: #fff; color: var(--heading-color); }
+
+/* Isi tab menu memudar halus saat berganti kategori */
+.menu .tab-pane.fade { transition: opacity 0.45s ease; }
+
+/* =========================================================
+   Ukuran lebih lega, garis pemisah, dan susunan Kontak
+   ========================================================= */
+@media (min-width: 1400px) {
+  .container, .container-xxl, .container-xl { max-width: 1440px; }
+}
+@media (min-width: 992px) {
+  section, .section { padding: 130px 0; }
+  .header { padding: 24px 0; }
+  .header .logo h1 { font-size: 36px; }
+  .header .btn-getstarted { padding: 14px 28px; }
+  .hero.ds-dot-grid { min-height: 90vh; }
+  .hero .col-lg-6 { max-width: 1000px; }
+  .hero h1 { font-size: clamp(4rem, 6.5vw, 7rem); }
+  .hero p { font-size: 19px; max-width: 720px; }
+  .section-title { padding-bottom: 68px; }
+  .section-title h2 { font-size: 13px; }
+  .section-title p { font-size: 4rem; }
+
+  .keunggulan.section { padding: 84px 0; }
+  .keunggulan-item i { font-size: 40px; }
+  .keunggulan-item h3 { font-size: 32px; }
+  .keunggulan-item p { font-size: 17px; }
+
+  .cara-item { padding: 56px 40px; }
+  .cara-nomor { width: 68px; height: 68px; font-size: 32px; }
+  .cara-item h3 { font-size: 34px; margin-top: 26px; }
+  .cara-item p { font-size: 17px; }
+
+  .about .content, .about .content p, .about .content li { font-size: 18px; }
+  .menu .tab-content .menu-item { padding: 44px 32px 36px; }
+  .menu .tab-content .menu-item h4 { font-size: 32px; }
+  .menu .tab-content .menu-item .ingredients { font-size: 16px; }
+  .menu .tab-content .menu-item .price { font-size: 30px; }
+  .ajakan.section { padding: 160px 0; }
+  .ajakan h2 { font-size: 4rem; }
+  .ajakan p { font-size: 18px; max-width: 640px; }
+}
+@media (min-width: 1200px) {
+  .navmenu a, .navmenu a:focus { font-size: 14px; }
+  .navmenu > ul > li { padding: 15px 24px; }
+}
+
+/* Latar selang-seling supaya tiap bagian terpisah jelas */
+#about, #cara-reservasi, #contact { background: #fff; }
+#keunggulan, #menu, #book-a-table { background: var(--gading); }
+.book-a-table .reservation-form-bg { background: #fff; }
+
+/* Garis pemisah dengan belah ketupat emas di tengah */
+#about, #menu, #cara-reservasi, #book-a-table, #contact { position: relative; border-top: 1px solid #d9d0bd; }
+#about::before, #menu::before, #cara-reservasi::before, #book-a-table::before, #contact::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 1px solid var(--emas);
+  transform: rotate(45deg);
+}
+.cara-item { background: var(--gading); }
+
+/* ---------- Kontak ---------- */
+.kontak-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--emas); }
+.kontak-judul { font-size: clamp(2.6rem, 4.5vw, 4.4rem); font-weight: 500; margin: 14px 0 36px; }
+.kontak-judul em { color: var(--accent-color); }
+.kontak-baris {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-top: 1px solid var(--garis);
+}
+.kontak-baris span { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8a8696; }
+.kontak-baris a, .kontak-baris p {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 28px;
+  line-height: 1.3;
+  color: var(--heading-color);
+  overflow-wrap: anywhere;
+}
+.kontak-baris a:hover { color: var(--emas); }
+.kontak-jam {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 32px;
+  color: #cfcce4;
+  background: var(--accent-gelap);
+  outline: 1px solid var(--emas);
+  outline-offset: -14px;
+}
+.kontak-jam .jam-besar { font-family: var(--heading-font); font-size: clamp(3rem, 5vw, 4.6rem); color: #fff; margin: 18px 0 6px; white-space: nowrap; }
+.kontak-jam p { margin: 0; font-size: 16px; }
+@media (max-width: 575.98px) {
+  .kontak-baris { grid-template-columns: 1fr; }
+  .kontak-baris a, .kontak-baris p { font-size: 24px; }
+}
+
+/* Tombol dan tab ikut diperbesar di layar lebar */
+@media (min-width: 992px) {
+  .hero .btn-get-started, .hero .btn-watch-video, .ajakan-tombol, .book-a-table .ds-reservation-form button[type="submit"] { font-size: 15px !important; padding: 18px 40px !important; }
+  .header .btn-getstarted { font-size: 13px; }
+  .menu .nav-tabs .nav-link h4 { font-size: 15px !important; }
+  .book-a-table .form-control, .book-a-table .form-select { font-size: 17px; padding-top: 14px; padding-bottom: 14px; }
+}
+
+/* Belah ketupat tidak terpotong, teks formulir lebih besar */
+#about, #menu, #cara-reservasi, #book-a-table, #contact { overflow-x: clip; overflow-y: visible; z-index: 1; }
+@media (min-width: 992px) {
+  #book-a-table .form-control { font-size: 17px !important; height: auto; }
+}

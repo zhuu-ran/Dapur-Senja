@@ -17,6 +17,8 @@
   <link href="<?= base_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') ?>" rel="stylesheet">
   <link href="<?= base_url('assets/vendor/glightbox/css/glightbox.min.css') ?>" rel="stylesheet">
   <link href="<?= base_url('assets/css/main.css') ?>" rel="stylesheet">
+  <!-- Tema glass: harus sesudah main.css -->
+  <link href="<?= base_url('assets/css/glass.css') ?>" rel="stylesheet">
 </head>
 
 <body>
@@ -47,7 +49,14 @@ $beranda = url_is('/') ? '' : site_url('/');
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted" href="<?= site_url('login') ?>">Login Admin</a>
+      <?php // Sudah login: tampil ikon user (ke dashboard). Belum: tombol Login Admin ?>
+      <?php if (session()->get('isLoggedIn')) : ?>
+        <a class="user-admin" href="<?= site_url('admin/dashboard') ?>" title="Ke dashboard">
+          <i class="bi bi-person-circle"></i><span>Admin</span>
+        </a>
+      <?php else : ?>
+        <a class="btn-getstarted" href="<?= site_url('login') ?>">Login Admin</a>
+      <?php endif ?>
 
     </div>
   </header>

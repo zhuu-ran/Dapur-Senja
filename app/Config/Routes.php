@@ -44,9 +44,10 @@ $routes->group('admin', ['filter' => ['auth', 'csrf']], static function ($routes
 
     // CRUD Menu
     $routes->get('menu', 'Admin\Menu::index');
-    $routes->get('menu/baru', 'Admin\Menu::baru');
+    $routes->get('menu/tambah', 'Admin\Menu::tambah');
     $routes->post('menu/simpan', 'Admin\Menu::simpan');
     $routes->get('menu/edit/(:num)', 'Admin\Menu::edit/$1');
-    $routes->post('menu/update/(:num)', 'Admin\Menu::update/$1');
+    // Simpan edit memakai method simpan() yang sama, id diteruskan sebagai $1
+    $routes->post('menu/update/(:num)', 'Admin\Menu::simpan/$1');
     $routes->post('menu/hapus/(:num)', 'Admin\Menu::hapus/$1');
 });

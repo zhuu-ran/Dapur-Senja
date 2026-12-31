@@ -10,25 +10,8 @@
   <link href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
   <link href="<?= base_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') ?>" rel="stylesheet">
   <link href="<?= base_url('assets/css/main.css') ?>" rel="stylesheet">
-  <style>
-    /* Palet Dusk Indigo khusus panel admin */
-    :root { --dusk: #3730a3; --dusk-deep: #272275; --dusk-mist: #f6f5fd; }
-    body.admin-page { background: var(--dusk-mist); font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
-    .admin-page h1, .admin-page h2, .admin-page .brand { font-family: "Fraunces", Georgia, serif; }
-    .admin-page .admin-sidebar { background: var(--dusk) !important; color: #fff; }
-    .admin-page .admin-sidebar .nav-link { color: #dcd9ff; border-radius: .6rem; padding: .65rem .9rem; }
-    .admin-page .admin-sidebar .nav-link:hover { background: var(--dusk-deep); color: #fff; }
-    .admin-page .admin-sidebar .nav-link.active { background: #fff; color: var(--dusk); font-weight: 700; }
-    .admin-page .admin-sidebar .nav-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-    .admin-main { min-width: 0; } /* agar tabel lebar tidak mendorong layar */
-    .admin-topbar { border-bottom: 3px solid var(--dusk); }
-    .thumb-menu { width: 64px; height: 64px; object-fit: cover; }
-    /* Sidebar tetap terlihat saat halaman digulir (layar besar) */
-    @media (min-width: 992px) {
-      .admin-page .admin-sidebar { width: 250px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
-      .admin-page .admin-sidebar .offcanvas-body { flex-direction: column; }
-    }
-  </style>
+  <!-- Tema glass: harus sesudah main.css -->
+  <link href="<?= base_url('assets/css/glass.css') ?>" rel="stylesheet">
 </head>
 
 <body class="admin-page">
@@ -83,6 +66,15 @@
   </div>
 
   <script src="<?= base_url('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
+  <script>
+    // Salin judul kolom ke tiap sel, dipakai saat tabel berubah jadi kartu di HP
+    document.querySelectorAll('main table').forEach((tabel) => {
+      const judul = [...tabel.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+      tabel.querySelectorAll('tbody tr').forEach((baris) => {
+        [...baris.children].forEach((sel, i) => sel.setAttribute('data-label', judul[i] || ''));
+      });
+    });
+  </script>
 </body>
 
 </html>
